@@ -22,7 +22,7 @@ export const work = [
   { year: 2027, title: 'Coming soon', tag: '/graphics', link: '', model: 'logo' },
 ]
 
-// Leave a line blank and it stays off the site.
+// Leave a line blank and the site says "coming soon" there.
 export const contact = {
   linkedin: { label: '', link: '' }, // for example { label: '@yourname', link: 'https://www.linkedin.com/in/yourname' }
   email: '', // for example 'you@example.com'

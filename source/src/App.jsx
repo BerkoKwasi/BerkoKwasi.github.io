@@ -56,28 +56,24 @@ function Work() {
   )
 }
 
-// A contact line only shows once its details are filled in in content.js
+// A contact line says "coming soon" until its details are filled in in content.js
 function Contact() {
   const { linkedin, email } = contact
   return (
     <section className="contact">
-      {(linkedin.link || email) && <h2>/contact</h2>}
-      {linkedin.link && (
-        <p>
-          LinkedIn{' '}
-          <span className="soft">
-            <a href={linkedin.link}>{linkedin.label}</a>
-          </span>
-        </p>
-      )}
-      {email && (
-        <p>
-          Email{' '}
-          <span className="soft">
-            <a href={`mailto:${email}`}>{email}</a>
-          </span>
-        </p>
-      )}
+      <h2>/contact</h2>
+      <p>
+        LinkedIn{' '}
+        <span className="soft">
+          {linkedin.link ? <a href={linkedin.link}>{linkedin.label}</a> : 'coming soon'}
+        </span>
+      </p>
+      <p>
+        Email{' '}
+        <span className="soft">
+          {email ? <a href={`mailto:${email}`}>{email}</a> : 'coming soon'}
+        </span>
+      </p>
       <small>Last updated {profile.updated}</small>
     </section>
   )

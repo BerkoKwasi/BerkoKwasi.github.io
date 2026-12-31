@@ -2,9 +2,10 @@
 // To add one: write a build function, then list it in MODELS at the bottom of this part.
 import * as THREE from 'three'
 
-const PURPLE = 0x934fe2
-const LILAC = 0xd4bbff
-const CORAL = 0xff7a59
+const CLAY = 0xb0552f
+const SAND = 0xecd3ab
+const OCHRE = 0xdc9a2a
+const OLIVE = 0x6d7a3c
 const THIN = 0.12 // thickness shared by the app icon and the logo
 const paint = (color, roughness = 0.6) => new THREE.MeshStandardMaterial({ color, roughness })
 
@@ -46,7 +47,7 @@ const box = (w, h, d, material, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d),
 
 function buildChair() {
   const wood = paint(0x9a5f35, 0.55)
-  const cloth = paint(PURPLE, 0.9)
+  const cloth = paint(CLAY, 0.9)
   const chair = new THREE.Group()
   const add = (mesh, x, y, z, rx = 0, rz = 0) => {
     mesh.position.set(x, y, z)
@@ -92,13 +93,13 @@ function buildChair() {
 function buildApp() {
   const app = new THREE.Group()
   const white = paint(0xffffff, 0.5)
-  const tile = slab(0.92, 0.92, THIN, 0.25, 0.03, paint(PURPLE, 0.4))
+  const tile = slab(0.92, 0.92, THIN, 0.25, 0.03, paint(CLAY, 0.4))
   // The symbol on the icon is a switch, like the one at the top of the site
   const pill = slab(0.58, 0.3, 0.05, 0.15, 0.015, white)
   pill.position.set(0, 0, 0.07)
-  const knob = mesh(new THREE.SphereGeometry(0.115, 32, 20), paint(0x4a1d96, 0.4), 0.135, 0, 0.095)
+  const knob = mesh(new THREE.SphereGeometry(0.115, 32, 20), paint(0x4a2413, 0.4), 0.135, 0, 0.095)
   knob.scale.z = 0.3
-  const badge = mesh(new THREE.SphereGeometry(0.14, 32, 20), paint(CORAL, 0.4), 0.42, 0.42, 0.03)
+  const badge = mesh(new THREE.SphereGeometry(0.14, 32, 20), paint(OCHRE, 0.4), 0.42, 0.42, 0.03)
   badge.scale.z = 0.55
   app.add(tile, pill, knob, badge)
   app.position.y = 0.6
@@ -108,16 +109,15 @@ function buildApp() {
 function buildWeb() {
   // One sheet of glass with a few lines of code on it
   const web = new THREE.Group()
-  const TEAL = 0x3aa8c9
   const code = [
-    [[0.34, PURPLE], [0.24, CORAL]],
-    [[0.16, TEAL], [0.42, PURPLE]],
-    [[0.28, CORAL], [0.2, TEAL]],
-    [[0.46, PURPLE]],
-    [[0.18, TEAL], [0.26, CORAL]],
+    [[0.34, CLAY], [0.24, OCHRE]],
+    [[0.16, OLIVE], [0.42, CLAY]],
+    [[0.28, OCHRE], [0.2, OLIVE]],
+    [[0.46, CLAY]],
+    [[0.18, OLIVE], [0.26, OCHRE]],
   ]
   const glass = slab(0.92, 0.92, 0.05, 0.09, 0.015, new THREE.MeshPhysicalMaterial({
-    color: LILAC, transparent: true, opacity: 0.5, roughness: 0.08, clearcoat: 1, depthWrite: false,
+    color: SAND, transparent: true, opacity: 0.5, roughness: 0.08, clearcoat: 1, depthWrite: false,
   }))
   web.add(glass)
   code.forEach((line, row) => {
@@ -160,7 +160,7 @@ function buildHome() {
 
 function buildKettle() {
   const kettle = new THREE.Group()
-  const enamel = new THREE.MeshPhysicalMaterial({ color: PURPLE, roughness: 0.3, clearcoat: 0.6 })
+  const enamel = new THREE.MeshPhysicalMaterial({ color: OLIVE, roughness: 0.3, clearcoat: 0.6 })
   const wood = paint(0x9a5f35, 0.55)
   const steel = paint(0xd9d6e0, 0.35)
   const outline = [[0, 0], [0.36, 0], [0.42, 0.04], [0.43, 0.14], [0.38, 0.32], [0.27, 0.46], [0.2, 0.5], [0, 0.5]]
@@ -190,11 +190,11 @@ function buildLogo() {
   leaf.moveTo(0, 0)
   leaf.absarc(0.46, 0, 0.46, Math.PI, Math.PI / 2, true)
   leaf.absarc(0, 0.46, 0.46, 0, -Math.PI / 2, true)
-  const bar = slab(0.24, 1, THIN, 0.06, 0.02, paint(PURPLE, 0.4))
+  const bar = slab(0.24, 1, THIN, 0.06, 0.02, paint(CLAY, 0.4))
   bar.position.x = -0.34
-  const up = solid(leaf, THIN, 0.02, paint(LILAC, 0.45))
+  const up = solid(leaf, THIN, 0.02, paint(OLIVE, 0.45))
   up.position.set(-0.14, 0.02, 0)
-  const down = solid(leaf, THIN, 0.02, paint(CORAL, 0.45))
+  const down = solid(leaf, THIN, 0.02, paint(OCHRE, 0.45))
   down.position.set(-0.14, -0.02, 0)
   down.rotation.z = -Math.PI / 2
   logo.add(bar, up, down)
@@ -237,7 +237,7 @@ export function mountModel(host, name) {
   camera.position.set(0, 1.35, 4.2)
   camera.lookAt(0, 0.56, 0)
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a5d8, 2.1))
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcbb596, 2.1))
   const sun = new THREE.DirectionalLight(0xfff1dd, 2.8)
   sun.position.set(0.7, 4.2, swing ? 2.6 : 1.1)
   sun.castShadow = true

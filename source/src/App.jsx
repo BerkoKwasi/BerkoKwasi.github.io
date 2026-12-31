@@ -9,15 +9,17 @@ function Intro() {
     <>
       <h1>{profile.name}</h1>
       <small>{profile.location}</small>
-      <p className="intro">{profile.intro}</p>
-      <div className="links">
-        <details>
-          <summary>About</summary>
-          <p>{profile.about}</p>
-        </details>
-        <span className="soft">
-          {profile.resume ? <a href={profile.resume}>Résumé (PDF)</a> : 'Résumé (coming soon)'}
-        </span>
+      <div className="about-box">
+        <p className="intro">{profile.intro}</p>
+        <div className="links">
+          <details>
+            <summary>About</summary>
+            <p>{profile.about}</p>
+          </details>
+          <span className="soft">
+            {profile.resume ? <a href={profile.resume}>Résumé (PDF)</a> : 'Résumé (coming soon)'}
+          </span>
+        </div>
       </div>
     </>
   )

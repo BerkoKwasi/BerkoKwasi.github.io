@@ -24,21 +24,23 @@ export const work = [
 
 // These run across the page in one line, in this order.
 export const skills = [
+  'Problem solving',
+  'Design thinking',
+  'Conceptual design',
+  'Product design',
   'UI/UX design',
+  'UI/UX research',
+  '3D modeling',
+  'Archviz',
+  'Computer science teaching',
   'Figma',
   'Cinema 4D',
   'V‑Ray',
-  'Corona',
-  '3D modeling',
-  'Archviz',
-  'Product design',
   'Illustrator',
   'Photoshop',
   'HTML',
   'CSS',
   'JavaScript',
-  'DaVinci Resolve',
-  'Computer science teaching',
 ]
 
 // Leave a line blank and the site says "coming soon" there.

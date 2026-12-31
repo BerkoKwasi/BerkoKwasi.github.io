@@ -2,24 +2,22 @@ import { useEffect, useRef } from 'react'
 import { playIntro } from './intro.js'
 import { showModel } from './showModel.js'
 import ThemeToggle from './ThemeToggle.jsx'
-import { profile, work, contact } from './content.js'
+import { profile, work, skills, contact } from './content.js'
 
 function Intro() {
   return (
     <>
       <h1>{profile.name}</h1>
       <small>{profile.location}</small>
-      <div className="about-box">
-        <p className="intro">{profile.intro}</p>
-        <div className="links">
-          <details>
-            <summary>About</summary>
-            <p>{profile.about}</p>
-          </details>
-          <span className="soft">
-            {profile.resume ? <a href={profile.resume}>Résumé (PDF)</a> : 'Résumé (coming soon)'}
-          </span>
-        </div>
+      <p className="intro">{profile.intro}</p>
+      <div className="links">
+        <details>
+          <summary>About</summary>
+          <p>{profile.about}</p>
+        </details>
+        <span className="soft">
+          {profile.resume ? <a href={profile.resume}>Résumé (PDF)</a> : 'Résumé (coming soon)'}
+        </span>
       </div>
     </>
   )
@@ -58,6 +56,23 @@ function Work() {
   )
 }
 
+// The list is repeated so the line never runs out. Screen readers get it once.
+function Skills() {
+  return (
+    <section className="skills soft" aria-label="Skills">
+      <div>
+        {[0, 1, 2, 3].map((copy) => (
+          <p key={copy} aria-hidden={copy > 0 || undefined}>
+            {skills.map((skill) => (
+              <span key={skill}>{skill}</span>
+            ))}
+          </p>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 // A contact line says "coming soon" until its details are filled in in content.js
 function Contact() {
   const { linkedin, email } = contact
@@ -90,6 +105,7 @@ export default function App() {
       <ThemeToggle />
       <Intro />
       <Work />
+      <Skills />
       <Contact />
     </main>
   )

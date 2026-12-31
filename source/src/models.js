@@ -45,51 +45,6 @@ function slab(w, h, d, corner, bevel, material) {
 const softBox = (w, h, d, r, material) => slab(w, h, d, r, r / 2, material)
 const box = (w, h, d, material, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), material, x, y, z)
 
-function buildChair() {
-  const wood = paint(0x9a5f35, 0.55)
-  const cloth = paint(SAGE, 0.9)
-  const chair = new THREE.Group()
-  const add = (mesh, x, y, z, rx = 0, rz = 0) => {
-    mesh.position.set(x, y, z)
-    mesh.rotation.set(rx, 0, rz)
-    chair.add(mesh)
-  }
-
-  for (const side of [-1, 1]) {
-    for (const [z, height, lean] of [[0.4, 0.66, -0.1], [-0.4, 0.62, 0.16]]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.024, height, 20), wood)
-      leg.castShadow = true
-      add(leg, side * 0.5, height / 2, z, lean, side * 0.03)
-    }
-    add(softBox(0.1, 0.05, 1.02, 0.04, wood), side * 0.5, 0.67, 0, 0.05)
-    add(softBox(0.045, 0.09, 0.86, 0.03, wood), side * 0.46, 0.3, 0, 0.08)
-  }
-  add(softBox(0.92, 0.08, 0.05, 0.03, wood), 0, 0.33, 0.4)
-  add(softBox(0.92, 0.08, 0.05, 0.03, wood), 0, 0.27, -0.38)
-
-  // The backrest leans back as one piece
-  const back = new THREE.Group()
-  for (const x of [-0.42, 0.42]) {
-    const post = softBox(0.05, 0.9, 0.05, 0.03, wood)
-    post.position.set(x, 0.45, 0)
-    back.add(post)
-  }
-  for (const y of [0.3, 0.52, 0.74, 0.88]) {
-    const slat = softBox(0.86, 0.06, 0.03, 0.02, wood)
-    slat.position.set(0, y, 0)
-    back.add(slat)
-  }
-  const backCushion = softBox(0.8, 0.66, 0.16, 0.12, cloth)
-  backCushion.position.set(0, 0.56, 0.11)
-  back.add(backCushion)
-  back.position.set(0, 0.27, -0.36)
-  back.rotation.x = -0.3
-  chair.add(back)
-
-  add(softBox(0.84, 0.17, 0.84, 0.12, cloth), 0, 0.43, 0.04, 0.08)
-  return chair
-}
-
 function buildApp() {
   const app = new THREE.Group()
   const white = paint(0xffffff, 0.5)
@@ -203,9 +158,8 @@ function buildLogo() {
   return logo
 }
 
-// swing: how far it sways either side while facing the visitor. Without it, it turns all the way round.
+// swing: how far it sways either side while facing the visitor.
 const MODELS = {
-  chair: { build: buildChair },
   app: { build: buildApp, swing: 0.6 },
   web: { build: buildWeb, swing: 0.6 },
   home: { build: buildHome, swing: 0.75 },

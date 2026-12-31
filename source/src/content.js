@@ -12,14 +12,32 @@ export const profile = {
 }
 
 // When a project is ready, change the title and add its link.
-// "model" is the small 3D model that appears beside the row: chair, app, web, home, kettle or logo.
+// "model" is the small 3D model that appears beside the row: app, web, home, kettle or logo.
 export const work = [
-  { year: 2027, title: 'Coming soon', tag: '/3d-renders', link: '', model: 'chair' },
   { year: 2027, title: 'Coming soon', tag: '/tech', link: '', model: 'app' },
-  { year: 2027, title: 'Coming soon', tag: '/web', link: '', model: 'web' },
-  { year: 2027, title: 'Coming soon', tag: '/archviz', link: '', model: 'home' },
+  { year: 2027, title: 'Coming soon', tag: '/web-and-apps', link: '', model: 'web' },
   { year: 2027, title: 'Coming soon', tag: '/3d-concepts', link: '', model: 'kettle' },
+  { year: 2027, title: 'Coming soon', tag: '/archviz', link: '', model: 'home' },
   { year: 2027, title: 'Coming soon', tag: '/graphics', link: '', model: 'logo' },
+]
+
+// These run across the page in one line, in this order.
+export const skills = [
+  'UI/UX design',
+  'Figma',
+  'Cinema 4D',
+  'V‑Ray',
+  'Corona',
+  '3D modeling',
+  'Archviz',
+  'Product design',
+  'Illustrator',
+  'Photoshop',
+  'HTML',
+  'CSS',
+  'JavaScript',
+  'DaVinci Resolve',
+  'Computer science teaching',
 ]
 
 // Leave a line blank and the site says "coming soon" there.

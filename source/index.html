@@ -9,13 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap">
 <script>
-// Use the visitor's saved choice, if any, before the page is drawn
+// Open in the opposite of the device's mode: a cursor then presses the switch (ghost.js)
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const c=document.documentElement.classList;
-  c.add('hold'); // the opening animation takes over from here
-  setTimeout(()=>c.remove('hold'),5000); // never leave the page blank
+  const root=document.documentElement;
+  root.dataset.mode=matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark';
+  root.classList.add('hold'); // the opening animation takes over from here
+  setTimeout(()=>{ // if it never starts, show the page plainly
+    if(!root.classList.contains('hold'))return;
+    root.classList.remove('hold');
+    delete root.dataset.mode;
+  },5000);
 }
-try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.mode=t}catch{}
 </script>
 </head>
 <body>

@@ -13,9 +13,10 @@ export const profile = {
 
 // When a project is ready, change the title and add its link.
 // "model" is the small 3D model that appears beside the row: app, web, home, kettle or logo.
+// "shortYear" is what phones show.
 export const work = [
-  { year: 2027, title: 'Coming soon', tag: '/tech', link: '', model: 'app' },
-  { year: 2027, title: 'Coming soon', tag: '/web-and-apps', link: '', model: 'web' },
+  { year: '2025–present', shortYear: '2025–now', title: 'Coming soon', tag: '/tech', link: '', model: 'app' },
+  { year: '2019–2025', shortYear: '2019–25', title: 'Coming soon', tag: '/web-and-apps', link: '', model: 'web' },
   { year: 2027, title: 'Coming soon', tag: '/3d-concepts', link: '', model: 'kettle' },
   { year: 2027, title: 'Coming soon', tag: '/archviz', link: '', model: 'home' },
   { year: 2027, title: 'Coming soon', tag: '/graphics', link: '', model: 'logo' },

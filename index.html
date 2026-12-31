@@ -9,16 +9,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap">
 <script>
-// Use the visitor's saved choice, if any, before the page is drawn
+// Open in the opposite of the device's mode: a cursor then presses the switch (ghost.js)
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const c=document.documentElement.classList;
-  c.add('hold'); // the opening animation takes over from here
-  setTimeout(()=>c.remove('hold'),5000); // never leave the page blank
+  const root=document.documentElement;
+  root.dataset.mode=matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark';
+  root.classList.add('hold'); // the opening animation takes over from here
+  setTimeout(()=>{ // if it never starts, show the page plainly
+    if(!root.classList.contains('hold'))return;
+    root.classList.remove('hold');
+    delete root.dataset.mode;
+  },5000);
 }
-try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.mode=t}catch{}
 </script>
-  <script type="module" crossorigin src="./assets/index-BjsvZJiF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-LLpUVnpY.css">
+  <script type="module" crossorigin src="./assets/index-DkbND4D3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4JGSYqDu.css">
 </head>
 <body>
 <div id="root"><main class="page"><h1>Kwasi Berko</h1><small>Maryland, US</small><p class="intro">Designer and computer science teacher. I make interfaces, 3D homes and everyday objects. My current question: how can a house in a hot climate cool itself?</p><p class="intro">I studied graphic design and information systems in Ghana, then completed an MFA in digital development at Goucher College. I work in Figma, HTML, CSS, JavaScript, Cinema 4D, V‑Ray and Corona.</p></main></div>

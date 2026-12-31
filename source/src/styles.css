@@ -22,7 +22,7 @@ details p{max-width:40em;margin-top:8px}
 .work{margin-top:80px}
 .work h2{line-height:40px}
 ul{list-style:none;position:relative}
-li{position:relative;display:grid;grid-template-columns:80px 1fr auto;line-height:40px;background:linear-gradient(var(--rule),var(--rule)) 0 100%/clamp(0%,(var(--l,1)*7 - var(--i,0))*50%,100%) 1px no-repeat}
+li{position:relative;display:grid;grid-template-columns:140px 1fr auto;line-height:40px;background:linear-gradient(var(--rule),var(--rule)) 0 100%/clamp(0%,(var(--l,1)*7 - var(--i,0))*50%,100%) 1px no-repeat}
 li:nth-child(2){--i:1}li:nth-child(3){--i:2}li:nth-child(4){--i:3}li:nth-child(5){--i:4}li:nth-child(6){--i:5}
 .contact{margin-top:40px}
 .contact p{overflow-wrap:anywhere}
@@ -46,11 +46,17 @@ body{transition:background-color .3s,color .3s}
 .hold .switch{opacity:0}.switch{transition:opacity .4s}
 ::highlight(unwritten){color:transparent}
 
+/* The cursor that presses the switch by itself. Its tip is the point that moves. */
+.ghost{position:fixed;left:-4px;top:-3px;z-index:9;width:26px;height:26px;opacity:0;pointer-events:none;transform-origin:4px 3px}
+.ghost svg{display:block;width:100%;height:100%;fill:#8a9a7b;stroke:var(--bg);stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgb(0 0 0/35%))}
+
 /* Each 3D model stands on its row's line, beside the title */
-.model{position:absolute;left:200px;bottom:-4px;width:85px;height:85px;pointer-events:none}
+.model{position:absolute;left:260px;bottom:-4px;width:85px;height:85px;pointer-events:none}
 .model canvas{display:block;width:100%;height:100%}
-@media(max-width:600px){li{grid-template-columns:60px 1fr auto}.model{left:164px;bottom:-3px;width:60px;height:60px}}
+@media(max-width:600px){li{grid-template-columns:80px 1fr auto;font-size:15px;white-space:nowrap}.model{left:174px;bottom:-3px;width:60px;height:60px}}
 @media(max-width:350px){.model{display:none}}
+
+.narrow{display:none}@media(max-width:600px){.narrow{display:inline}.wide{display:none}}
 
 /* One line of skills that runs from right to left across the whole screen. It stops while pointed at. */
 .skills{width:100vw;margin:40px 0 0 calc(50% - 50vw);overflow:hidden;line-height:40px;transition:opacity .6s}

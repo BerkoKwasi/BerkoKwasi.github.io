@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { playIntro } from './intro.js'
+import { playGhost } from './ghost.js'
 import { showModel } from './showModel.js'
 import ThemeToggle from './ThemeToggle.jsx'
 import { profile, work, skills, contact } from './content.js'
@@ -25,7 +26,7 @@ function Intro() {
 
 const loadModels = () => import('./models.js')
 
-function WorkRow({ year, title, tag, link, model }) {
+function WorkRow({ year, shortYear, title, tag, link, model }) {
   const row = useRef(null)
   const host = useRef(null)
 
@@ -35,7 +36,10 @@ function WorkRow({ year, title, tag, link, model }) {
 
   return (
     <li ref={row}>
-      <span className="soft">{year}</span>
+      <span className="soft">
+        <span className="wide">{year}</span>
+        <span className="narrow">{shortYear ?? year}</span>
+      </span>
       <span>{link ? <a href={link}>{title}</a> : title}</span>
       <span className="soft">{tag}</span>
       {model && <span className="model" ref={host} aria-hidden="true" />}
@@ -99,6 +103,7 @@ function Contact() {
 export default function App() {
   const page = useRef(null)
   useEffect(() => playIntro(page.current), [])
+  useEffect(() => playGhost(page.current.querySelector('.switch')), [])
 
   return (
     <main className="page" ref={page}>

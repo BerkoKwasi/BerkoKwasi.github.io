@@ -63,15 +63,18 @@ function Work() {
 // The list is repeated so the line never runs out. Screen readers get it once.
 function Skills() {
   return (
-    <section className="skills soft" aria-label="Skills">
-      <div>
-        {[0, 1, 2, 3].map((copy) => (
-          <p key={copy} aria-hidden={copy > 0 || undefined}>
-            {skills.map((skill) => (
-              <span key={skill}>{skill}</span>
-            ))}
-          </p>
-        ))}
+    <section className="skills">
+      <h2 className="soft">/skills</h2>
+      <div className="strip soft">
+        <div>
+          {[0, 1, 2, 3].map((copy) => (
+            <p key={copy} aria-hidden={copy > 0 || undefined}>
+              {skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -103,7 +106,7 @@ function Contact() {
 export default function App() {
   const page = useRef(null)
   useEffect(() => playIntro(page.current), [])
-  useEffect(() => playGhost(page.current.querySelector('.switch')), [])
+  useEffect(() => playGhost(page.current.querySelector('.switch'), page.current.querySelector('.intro')), [])
 
   return (
     <main className="page" ref={page}>

@@ -21,7 +21,7 @@ export function playIntro(page) {
   const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const node = walker.currentNode
-    if (!node.data.trim() || node.parentElement.closest('details p, .skills, script, style')) continue
+    if (!node.data.trim() || node.parentElement.closest('details p, .strip, script, style')) continue
     texts.push({ node, start: total })
     total += node.length
   }

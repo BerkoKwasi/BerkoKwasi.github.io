@@ -1,8 +1,10 @@
 // The page opens in the opposite of the device's mode (index.html sets that).
-// Then this cursor floats in by itself and presses the switch, which puts the device's mode back.
+// Then this cursor floats in by itself, highlights the introduction in yellow,
+// and presses the switch, which puts the device's mode back.
 // Pressing the switch yourself, or the Escape key, stops it. Times are in milliseconds.
-const START = 2300
-const FLOAT = 2300
+const ARRIVE = [1900, 3250]
+const MARK = [3250, 4900]
+const GLIDE = [5050, 6350]
 const PRESS = 260
 const LEAVE = 800
 
@@ -13,9 +15,22 @@ const curve = (a, b, c, d, t) => {
   return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d
 }
 
-export function playGhost(button) {
+export function playGhost(button, intro) {
   const root = document.documentElement
-  if (!root.dataset.mode) return // less motion was asked for, or the page took too long to load
+
+  // The highlight is painted over the text, so the page's own elements are never changed
+  const text = intro.firstChild
+  const canMark = 'highlights' in CSS && typeof Highlight === 'function'
+  function mark(count) {
+    if (!canMark) return
+    const range = new Range()
+    range.setStart(text, 0)
+    range.setEnd(text, count)
+    CSS.highlights.set('marker', new Highlight(range))
+  }
+
+  // Less motion was asked for, or the page took too long to load
+  if (!root.dataset.mode) return mark(text.length)
 
   const cursor = document.createElement('div')
   cursor.className = 'ghost'
@@ -33,6 +48,7 @@ export function playGhost(button) {
   let done = false
   function stop() {
     done = true
+    mark(text.length)
     cursor.remove()
     button.removeEventListener('click', byHand)
     removeEventListener('keydown', escape)
@@ -46,40 +62,72 @@ export function playGhost(button) {
   button.addEventListener('click', byHand)
   addEventListener('keydown', escape)
 
+  // Where the cursor's tip belongs when it is at one letter of the introduction
+  function letter(index, side) {
+    const range = new Range()
+    range.setStart(text, index)
+    range.setEnd(text, index + 1)
+    const box = range.getBoundingClientRect()
+    return [box[side], box.top + box.height * 0.6]
+  }
+
+  const part = (t, [from, to]) => Math.min(1, Math.max(0, (t - from) / (to - from)))
   let begin
+  let last
+  let x = 0
+  let y = 0
+  let from // where the glide to the switch starts
   function tick(now) {
     if (done) return
     begin ??= now
-    const t = now - begin - START
+    const t = now - begin
+    const step = now - (last ?? now)
+    last = now
     const box = button.getBoundingClientRect()
     const toX = box.left + box.width / 2
     const toY = box.top + box.height / 2
     const w = innerWidth
     const h = innerHeight
-    let x, y
+    const released = t - GLIDE[1]
     let scale = 1
     let opacity = 1
-    if (t < FLOAT) {
-      const p = Math.max(0, t / FLOAT)
-      const e = ease(p)
-      x = curve(w * 0.2, w * 0.35, w * 0.95, toX, e)
-      y = curve(h * 0.8, h * 0.2, h * 0.75, toY, e)
+    if (t < MARK[0]) {
+      const p = part(t, ARRIVE)
+      const [startX, startY] = letter(0, 'left')
+      x = curve(w * 0.75, w * 0.8, w * 0.3, startX, ease(p))
+      y = curve(h * 0.85, h * 0.45, h * 0.7, startY, ease(p))
       opacity = Math.min(1, p * 6)
-    } else if (t < FLOAT + PRESS) {
+    } else if (t < GLIDE[0]) {
+      const count = Math.max(1, Math.round(part(t, MARK) * text.length))
+      mark(count)
+      // Follow the last letter, sweeping back at the start of each new line
+      const [atX, atY] = letter(count - 1, 'right')
+      const follow = 1 - Math.exp(-step / 35)
+      x += (atX - x) * follow
+      y += (atY - y) * follow
+    } else if (released < 0) {
+      if (!from) {
+        from = [x, y]
+        mark(text.length)
+      }
+      const p = ease(part(t, GLIDE))
+      x = curve(from[0], from[0] + w * 0.12, toX, toX, p)
+      y = curve(from[1], from[1] + h * 0.18, toY + h * 0.2, toY, p)
+    } else if (released < PRESS) {
       x = toX
       y = toY
-      scale = 1 - 0.25 * Math.sin((Math.PI * (t - FLOAT)) / PRESS)
-      if (t > FLOAT + PRESS / 2) press()
+      scale = 1 - 0.25 * Math.sin((Math.PI * released) / PRESS)
+      if (released > PRESS / 2) press()
     } else {
       press()
-      const p = Math.min(1, (t - FLOAT - PRESS) / LEAVE)
+      const p = Math.min(1, (released - PRESS) / LEAVE)
       x = toX - 50 * ease(p)
       y = toY + 60 * ease(p)
       opacity = 1 - p
     }
     cursor.style.opacity = opacity
     cursor.style.transform = `translate(${x}px,${y}px) scale(${scale})`
-    if (t >= FLOAT + PRESS + LEAVE) stop()
+    if (released >= PRESS + LEAVE) stop()
     else requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)

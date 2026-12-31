@@ -4,7 +4,7 @@ export const profile = {
   name: 'Kwasi Berko',
   location: 'Maryland, US',
   intro:
-    'Designer and computer science teacher. I make interfaces, 3D homes and everyday objects. My current question: how can a house in a hot climate cool itself?',
+    'Creative and product designer. I solve problems through design and critical thinking, shaping objects, spaces and interfaces that feel simple because the hard thinking happened first.',
   about:
     'I studied graphic design and information systems in Ghana, then completed an MFA in digital development at Goucher College. I work in Figma, HTML, CSS, JavaScript, Cinema 4D, V‑Ray and Corona.',
   resume: '', // put resume.pdf in a folder named "public", then write './resume.pdf' here

@@ -17,8 +17,8 @@ export const work = [
   { year: 2027, title: 'Coming soon', tag: '/3d-renders', link: '', model: 'chair' },
   { year: 2027, title: 'Coming soon', tag: '/apps', link: '', model: 'app' },
   { year: 2027, title: 'Coming soon', tag: '/web', link: '', model: 'web' },
-  { year: 2027, title: 'Coming soon', tag: '/homes', link: '', model: 'home' },
-  { year: 2027, title: 'Coming soon', tag: '/objects', link: '', model: 'kettle' },
+  { year: 2027, title: 'Coming soon', tag: '/archviz', link: '', model: 'home' },
+  { year: 2027, title: 'Coming soon', tag: '/3d-concepts', link: '', model: 'kettle' },
   { year: 2027, title: 'Coming soon', tag: '/graphics', link: '', model: 'logo' },
 ]
 

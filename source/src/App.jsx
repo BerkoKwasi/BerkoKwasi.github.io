@@ -12,11 +12,11 @@ function Intro() {
       <p className="intro">{profile.intro}</p>
       <div className="links">
         <details>
-          <summary>About</summary>
+          <summary>/about</summary>
           <p>{profile.about}</p>
         </details>
         <span className="soft">
-          {profile.resume ? <a href={profile.resume}>Résumé (PDF)</a> : 'Résumé (coming soon)'}
+          {profile.resume ? <a href={profile.resume}>/résumé (PDF)</a> : '/résumé (coming soon)'}
         </span>
       </div>
     </>
@@ -46,7 +46,7 @@ function WorkRow({ year, title, tag, link, model }) {
 function Work() {
   return (
     <section className="work">
-      <h2 className="soft">Recent work</h2>
+      <h2 className="soft">/recent-work</h2>
       <ul>
         {work.map((item) => (
           <WorkRow key={item.tag} {...item} />

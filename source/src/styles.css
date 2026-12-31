@@ -17,7 +17,7 @@ small{font-size:14px;color:var(--soft)}
 .intro{margin-top:32px;max-width:40em}
 .links{position:relative;margin-top:12px;min-height:60px}
 summary{display:inline-block;list-style:none;padding-block:8px}summary::-webkit-details-marker{display:none}
-.links span{position:absolute;left:72px;top:8px}
+.links span{position:absolute;left:80px;top:8px}
 details p{max-width:40em;margin-top:8px}
 .work{margin-top:80px}
 .work h2{line-height:40px}

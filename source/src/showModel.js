@@ -6,8 +6,9 @@ export function showModel(row, host, name, load) {
   let wanted = false
   const get = () => (model ??= load().then(({ mountModel }) => mountModel(host, name)))
   const set = (on) => {
-    if (on && !host.clientWidth) return // models are hidden on very narrow screens
+    row.classList.toggle('on', on) // the traced outline
     wanted = on
+    if (on && !host.clientWidth) return // models are hidden on very narrow screens
     if (!on && !model) return
     get()
       .then((m) => (wanted ? m.show() : m.hide()))

@@ -42,6 +42,7 @@ function WorkRow({ year, shortYear, title, tag, link, model }) {
       </span>
       <span>{link ? <a href={link}>{title}</a> : title}</span>
       <span className="soft">{tag}</span>
+      <svg className="trace" aria-hidden="true"><rect pathLength="1" /></svg>
       {model && <span className="model" ref={host} aria-hidden="true" />}
     </li>
   )

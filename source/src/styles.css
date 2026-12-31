@@ -1,0 +1,53 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141518);--ink:light-dark(#17181b,#f0f1f3);--soft:light-dark(#686b73,#a3a7b0);--rule:light-dark(rgb(147 79 226 / calc(30% + var(--b,0)*45%)),rgb(212 187 255 / calc(30% + var(--b,0)*45%)));--grid:light-dark(rgb(147 79 226 / calc(6.5% + var(--b,0)*32%)),rgb(212 187 255 / calc(5% + var(--b,0)*30%)))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Line thickness: half a pixel where the screen is sharp enough to draw it */
+:root{--w:1px}@media(min-resolution:1.5dppx){:root{--w:.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/24px "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;position:relative}
+/* The grid: upright lines, then level ones */
+body::before,body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:20px 20px;background-position:calc(50% + 10px) 0}
+body::before{background-image:linear-gradient(90deg,var(--grid) var(--w),transparent var(--w));clip-path:polygon(0 0,100% 0,100% calc(var(--g,1)*200% - 100%),0 calc(var(--g,1)*200%))}
+body::after{background-image:linear-gradient(var(--grid) var(--w),transparent var(--w));clip-path:polygon(0 0,calc(var(--g,1)*200%) 0,calc(var(--g,1)*200% - 100%) 100%,0 100%)}
+.page{position:relative;max-width:960px;min-height:100vh;margin:auto;padding:200px 0 80px}
+h1,h2,p,ul{margin:0;padding:0;font-size:inherit;font-weight:400}
+a,summary{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.soft{color:var(--soft)}
+small{font-size:14px;color:var(--soft)}
+.intro{margin-top:32px;max-width:40em}
+.links{position:relative;margin-top:12px;min-height:60px}
+summary{display:inline-block;list-style:none;padding-block:8px}summary::-webkit-details-marker{display:none}
+.links span{position:absolute;left:72px;top:8px}
+details p{max-width:40em;margin-top:8px}
+.work{margin-top:80px}
+.work h2{line-height:40px}
+ul{list-style:none}
+li{position:relative;display:grid;grid-template-columns:80px 1fr auto;line-height:40px;background:linear-gradient(var(--rule),var(--rule)) 0 100%/clamp(0%,(var(--l,1)*7 - var(--i,0))*50%,100%) 1px no-repeat}
+li:nth-child(2){--i:1}li:nth-child(3){--i:2}li:nth-child(4){--i:3}li:nth-child(5){--i:4}li:nth-child(6){--i:5}
+.contact{margin-top:40px}
+.contact p{overflow-wrap:anywhere}
+/* The visitor's own choice. !important lets it win over any theme set around the page. */
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+body{transition:background-color .3s,color .3s}
+.switch{position:absolute;top:38px;right:10px;width:60px;height:44px;padding:8px 0;border:0;background:none;cursor:pointer}
+.track{position:relative;display:flex;justify-content:space-between;align-items:center;height:28px;padding:0 7px;border-radius:14px;background:light-dark(#e9dffa,#37304a);transition:background-color .3s}
+.track svg{position:relative;z-index:1;width:14px;height:14px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.moon{stroke:light-dark(#7b5fa8,#1d1530)}.track .moon{fill:light-dark(#7b5fa8,#1d1530)}.sun{stroke:light-dark(#5b21b6,#b9a9d6)}.sun circle{fill:light-dark(#5b21b6,#b9a9d6)}
+.knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:light-dark(#fff,#d4bbff);box-shadow:0 1px 3px rgb(0 0 0 / 25%);transition:transform .3s cubic-bezier(.3,1.3,.6,1),background-color .3s}
+.switch[aria-checked=false] .knob{transform:translateX(32px)}
+@media(prefers-reduced-motion:reduce){body,.track,.track svg,.knob{transition:none}}
+@media(max-width:1010px){.page{margin-inline:20px}body::before,body::after{background-position:20px 0}}
+@media(max-width:600px){.page{padding-top:120px}.work{margin-top:40px}}
+
+/* Opening animation. --g draws the grid and --l the work lines, both from 0 to 1. --b makes them bold while they draw. */
+.hold{--g:0;--l:0;--b:1}
+.hold .page *{color:transparent!important}
+.hold summary,.drawing summary,.hold a,.drawing a{text-decoration-color:transparent}
+.hold .switch{opacity:0}.switch{transition:opacity .4s}
+::highlight(unwritten){color:transparent}
+
+/* Each 3D model stands on its row's line, beside the title */
+.model{position:absolute;left:200px;bottom:-4px;width:85px;height:85px;pointer-events:none}
+.model canvas{display:block;width:100%;height:100%}
+@media(max-width:600px){.model{left:184px;bottom:-3px;width:60px;height:60px}}
+@media(max-width:350px){.model{display:none}}

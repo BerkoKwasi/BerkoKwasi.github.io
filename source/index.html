@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kwasi Berko, designer</title>
+<meta name="description" content="Designer and computer science teacher in Maryland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap">
+<script>
+// Use the visitor's saved choice, if any, before the page is drawn
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const c=document.documentElement.classList;
+  c.add('hold'); // the opening animation takes over from here
+  setTimeout(()=>c.remove('hold'),5000); // never leave the page blank
+}
+try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.mode=t}catch{}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

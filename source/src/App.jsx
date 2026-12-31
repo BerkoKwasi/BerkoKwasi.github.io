@@ -107,7 +107,7 @@ function Contact() {
 export default function App() {
   const page = useRef(null)
   useEffect(() => playIntro(page.current), [])
-  useEffect(() => playGhost(page.current.querySelector('.switch'), page.current.querySelector('.intro')), [])
+  useEffect(() => playGhost(page.current.querySelector('.switch'), page.current.querySelector('.intro'), page.current.querySelector('.skills h2')), [])
 
   return (
     <main className="page" ref={page}>

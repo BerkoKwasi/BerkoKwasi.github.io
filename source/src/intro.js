@@ -72,5 +72,6 @@ export function playIntro(page) {
     if (t >= TEXT[1]) finish()
     else requestAnimationFrame(tick)
   }
+  clearTimeout(window.introFallback) // a page opened in a background tab waits until it is looked at
   requestAnimationFrame(tick)
 }

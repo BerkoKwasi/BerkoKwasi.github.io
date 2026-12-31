@@ -3,8 +3,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* Line thickness: half a pixel where the screen is sharp enough to draw it */
 :root{--w:1px}@media(min-resolution:1.5dppx){:root{--w:.5px}}
+/* Stops phones from enlarging long lines, such as the skills */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/20px Inter,system-ui,sans-serif;overflow-x:clip;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 13.5px/20px Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;position:relative}
 /* The grid: upright lines, then level ones. One box is 17px, so each 51px work row is exactly three boxes.
    The page is a whole number of boxes wide, and everything below the work list is a whole number of boxes tall.
    The grid is measured up from the bottom, so the work lines stay on it even when the text above them grows.
@@ -21,20 +23,19 @@ h1,h2,p,ul{margin:0;padding:0;font-size:inherit;font-weight:400}
 a,summary{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .soft{color:var(--soft)}
-small{font-size:11.7px;color:var(--soft)}
+small{font-size:inherit;color:var(--soft)}
 .intro{margin-top:32px;max-width:40em}
-h1,.intro,.work h2,li>span:nth-child(2){letter-spacing:-.01em}
-.links{font-size:14.4px;position:relative;margin-top:12px;min-height:60px}
+.links{position:relative;margin-top:12px;min-height:60px}
 summary{display:inline-block;list-style:none;padding-block:8px}summary::-webkit-details-marker{display:none}
-.links span{position:absolute;left:60px;top:8px}
-details p{font-size:13.5px;max-width:40em;margin-top:8px}
+.links span{position:absolute;left:57px;top:8px}
+details p{max-width:40em;margin-top:8px}
 .work{margin-top:71px}
 .work h2,.skills h2{line-height:34px}
 ul{list-style:none;position:relative;top:1px}
 /* The line under each row starts at the title, after the year (--year wide) */
 li{--year:102px;position:relative;display:grid;grid-template-columns:var(--year) 1fr auto;line-height:51px;background:linear-gradient(var(--rule),var(--rule)) var(--year) 100%/calc((100% - var(--year))*clamp(0,(var(--l,1)*7 - var(--i,0))*.5,1)) 1px no-repeat}
 li:nth-child(2){--i:1}li:nth-child(3){--i:2}li:nth-child(4){--i:3}li:nth-child(5){--i:4}li:nth-child(6){--i:5}
-.contact{margin-top:51px;min-height:85px}.contact h2{font-size:14.4px;margin-bottom:4px}.contact small{display:block;font-size:10.8px}
+.contact{margin-top:51px;min-height:85px}.contact h2{margin-bottom:4px}.contact small{display:block}
 .contact p{overflow-wrap:anywhere}
 /* The visitor's own choice. !important lets it win over any theme set around the page. */
 :root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}

@@ -11,7 +11,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const root=document.documentElement;
   root.dataset.mode=matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark';
   root.classList.add('hold'); // the opening animation takes over from here
-  setTimeout(()=>{ // if it never starts, show the page plainly
+  window.introFallback=setTimeout(()=>{ // if it never starts, show the page plainly
     if(!root.classList.contains('hold'))return;
     root.classList.remove('hold');
     delete root.dataset.mode;

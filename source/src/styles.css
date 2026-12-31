@@ -32,8 +32,8 @@ details p{max-width:40em;margin-top:8px}
 .work{margin-top:71px}
 .work h2,.skills h2{line-height:34px}
 ul{list-style:none;position:relative;top:1px}
-/* The line under each row starts at the title, after the year (--year wide) */
-li{--year:102px;position:relative;display:grid;grid-template-columns:var(--year) 1fr auto;line-height:51px;background:linear-gradient(var(--rule),var(--rule)) var(--year) 100%/calc((100% - var(--year))*clamp(0,(var(--l,1)*7 - var(--i,0))*.5,1)) 1px no-repeat}
+/* The line under each row starts at the title, after the year (--year wide), and stops one box before the right end */
+li{--year:102px;position:relative;display:grid;grid-template-columns:var(--year) 1fr auto;line-height:51px;background:linear-gradient(var(--rule),var(--rule)) var(--year) 100%/calc((100% - var(--year) - 17px)*clamp(0,(var(--l,1)*7 - var(--i,0))*.5,1)) 1px no-repeat}
 li:nth-child(2){--i:1}li:nth-child(3){--i:2}li:nth-child(4){--i:3}li:nth-child(5){--i:4}li:nth-child(6){--i:5}
 .contact{margin-top:51px;min-height:85px}.contact h2{margin-bottom:4px}.contact small{display:block}
 .contact p{overflow-wrap:anywhere}

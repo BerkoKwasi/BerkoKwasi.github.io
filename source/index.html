@@ -5,17 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kwasi Berko, designer</title>
 <meta name="description" content="Creative and product designer in Maryland. Buildings, objects and screens that work better for the people who use them.">
+<link rel="canonical" href="https://berkokwasi.github.io/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<!-- The card people see when the link is shared. Its picture is public/share.png -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://berkokwasi.github.io/">
+<meta property="og:title" content="Kwasi Berko, designer">
+<meta property="og:description" content="Creative and product designer in Maryland. Buildings, objects and screens that work better for the people who use them.">
+<meta property="og:image" content="https://berkokwasi.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kwasi Berko, creative and product designer, on a pale green grid">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 // Open in the opposite of the device's mode: a cursor then presses the switch (ghost.js)
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const root=document.documentElement;
   root.dataset.mode=matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark';
   root.classList.add('hold'); // the opening animation takes over from here
-  window.introFallback=setTimeout(()=>{ // if it never starts, show the page plainly
+  const plain=()=>{ // if the opening never starts, show the page plainly
     if(!root.classList.contains('hold'))return;
     root.classList.remove('hold');
     delete root.dataset.mode;
-  },5000);
+  };
+  window.introFallback=setTimeout(plain,5000);
+  addEventListener('error',(e)=>e.target.tagName==='SCRIPT'&&plain(),true); // at once if a script can't load
 }
 </script>
 </head>

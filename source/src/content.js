@@ -6,7 +6,7 @@ export const profile = {
   intro:
     'Creative and product designer. From buildings to objects to screens, I research, rethink and solve problems, making things work better for the people who use them.',
   about:
-    'I studied graphic design and information systems in Ghana, then completed an MFA in digital development at Goucher College. I work in Figma, HTML, CSS, JavaScript, Cinema 4D, V‑Ray and Corona.',
+    'I studied graphic design and information systems, then completed an MFA in Digital Arts at Goucher College. I also bring a grounding in cybersecurity. I work in Figma, HTML, CSS, JavaScript, React, Cinema 4D, V‑Ray and Corona.',
   resume: '', // put resume.pdf in a folder named "public", then write './resume.pdf' here
   updated: 'Dec 31, 2026',
 }
@@ -41,6 +41,7 @@ export const skills = [
   'HTML',
   'CSS',
   'JavaScript',
+  'React',
 ]
 
 // Leave a line blank and the site says "coming soon" there.
